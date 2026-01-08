@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sharleen Paskalia Nyangate | Data Analyst & MEL Specialist</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0A1628;
+            --accent: #FF6B35;
+            --secondary: #606c38;
+            --light: #F7F9FB;
+            --grey: #5A6C7D;
+            --grid: #E8EDF2;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background: var(--light);
+            color: var(--primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Grid Background */
+        .grid-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(var(--grid) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+            background-size: 40px 40px;
+            opacity: 0.5;
+            z-index: -1;
+        }
+
+        /* Header */
+        header {
+            padding: 3rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 4rem;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .eyebrow {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        h1 {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .subtitle {
+            font-size: 1.25rem;
+            color: var(--grey);
+            margin-bottom: 2rem;
+            font-weight: 300;
+            max-width: 600px;
+        }
+
+        .stats-bar {
+            display: flex;
+            gap: 3rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            animation: fadeIn 0.8s ease-out;
+            animation-delay: 0.3s;
+            animation-fill-mode: both;
+        }
+
+        .stat-number {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--accent);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--grey);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .contact-links {
+            display: flex;
+            gap: 1.5rem;
+            flex-direction: column;
+            animation: fadeInRight 0.8s ease-out;
+            animation-delay: 0.2s;
+            animation-fill-mode: both;
+        }
+
+        .contact-links a {
+            font-family: 'IBM Plex Mono', monospace;
+            color: var(--secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            padding: 0.75rem 1.5rem;
+            border: 2px solid var(--secondary);
+            transition: all 0.3s ease;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-links a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--secondary);
+            transition: left 0.3s ease;
+            z-index: -1;
+        }
+
+        .contact-links a:hover::before {
+            left: 0;
+        }
+
+        .contact-links a:hover {
+            color: white;
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem 4rem;
+        }
+
+        section {
+            margin-bottom: 6rem;
+        }
+
+        .section-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--accent);
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .skill-card {
+            background: white;
+            padding: 2rem;
+            border-left: 4px solid var(--accent);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeInUp 0.6s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .skill-card:nth-child(1) { animation-delay: 0.1s; }
+        .skill-card:nth-child(2) { animation-delay: 0.2s; }
+        .skill-card:nth-child(3) { animation-delay: 0.3s; }
+        .skill-card:nth-child(4) { animation-delay: 0.4s; }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .skill-card h3 {
+            font-family: 'IBM Plex Mono', monospace;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            font-size: 0.8rem;
+            padding: 0.4rem 0.8rem;
+            background: var(--light);
+            color: var(--grey);
+            border-radius: 3px;
+            font-family: 'IBM Plex Mono', monospace;
+        }
+
+        /* Experience Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 3rem;
+            margin-top: 3rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 2px;
+            background: var(--grid);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+            animation: fadeInLeft 0.6s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .timeline-item:nth-child(1) { animation-delay: 0.1s; }
+        .timeline-item:nth-child(2) { animation-delay: 0.2s; }
+        .timeline-item:nth-child(3) { animation-delay: 0.3s; }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -3.5rem;
+            top: 0;
+            width: 12px;
+            height: 12px;
+            background: var(--accent);
+            border-radius: 50%;
+            border: 3px solid var(--light);
+        }
+
+        .timeline-date {
+            font-family: 'IBM Plex Mono', monospace;
+            color: var(--accent);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-item h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.25rem;
+            color: var(--primary);
+        }
+
+        .timeline-company {
+            color: var(--grey);
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-item ul {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .timeline-item li {
+            padding-left: 1.5rem;
+            position: relative;
+            margin-bottom: 0.5rem;
+            color: var(--grey);
+        }
+
+        .timeline-item li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .project-card {
+            background: white;
+            overflow: hidden;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeInUp 0.6s ease-out;
+            animation-fill-mode: both;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:nth-child(1) { animation-delay: 0.1s; }
+        .project-card:nth-child(2) { animation-delay: 0.2s; }
+        .project-card:nth-child(3) { animation-delay: 0.3s; }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .project-header {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            padding: 2rem;
+            color: white;
+        }
+
+        .project-number {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            opacity: 0.7;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-card h3 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-client {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .project-content {
+            padding: 2rem;
+            flex: 1;
+        }
+
+        .project-description {
+            color: var(--grey);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        footer p {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 2rem;
+            }
+
+            .stats-bar {
+                gap: 2rem;
+            }
+
+            .projects-grid,
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline {
+                padding-left: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="grid-bg"></div>
+
+    <header>
+        <div class="header-content">
+            <div class="hero-text">
+                <div class="eyebrow">Data Analyst & MEL Officer</div>
+                <h1>Sharleen Paskalia Nyangate</h1>
+                <p class="subtitle">Transforming data into actionable insights through quantitative analysis, qualitative research, and strategic MEL frameworks.</p>
+                
+                <div class="stats-bar">
+                    <div class="stat">
+                        <span class="stat-number">4+</span>
+                        <span class="stat-label">Years Experience</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">20K+</span>
+                        <span class="stat-label">Stakeholders Analyzed</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">10+</span>
+                        <span class="stat-label">Major Projects</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-links">
+                <a href="mailto:paskaliasharleen@gmail.com">Email Me</a>
+                <a href="https://github.com/paskaliaa/" target="_blank">GitHub</a>
+                <a href="https://www.linkedin.com/in/sharleen-paskalia-6398a51ab/" target="_blank">LinkedIn</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- About Section -->
+        <section id="about">
+            <h2 class="section-title">About Me</h2>
+            <p style="max-width: 900px; font-size: 1.1rem; line-height: 1.8; color: var(--grey);">
+                I am a data analyst with over four years of experience in MEL and data analysis, spanning qualitative analysis, quantitative research, and the use of MEL frameworks to guide program measurement. I specialize in designing research tools, data collection, cleaning, analysis, visualization, and reporting. My work has contributed to education reform, sustainable development, and gender equality initiatives across Kenya.
+            </p>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills">
+            <h2 class="section-title">Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>Data Analysis & Visualization</h3>
+                    <div class="skill-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">R</span>
+                        <span class="tag">Stata</span>
+                        <span class="tag">SPSS</span>
+                        <span class="tag">Excel</span>
+                        <span class="tag">Power BI</span>
+                        <span class="tag">Tableau</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <h3>Data Collection Tools</h3>
+                    <div class="skill-tags">
+                        <span class="tag">Kobo Toolbox</span>
+                        <span class="tag">ODK</span>
+                        <span class="tag">Google Forms</span>
+                        <span class="tag">Surveys</span>
+                        <span class="tag">Interviews</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <h3>Programming & Databases</h3>
+                    <div class="skill-tags">
+                        <span class="tag">SQL</span>
+                        <span class="tag">Python</span>
+                        <span class="tag">R</span>
+                        <span class="tag">Database Management</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <h3>Research & MEL</h3>
+                    <div class="skill-tags">
+                        <span class="tag">MEL Frameworks</span>
+                        <span class="tag">Qualitative Analysis</span>
+                        <span class="tag">Mixed Methods</span>
+                        <span class="tag">Report Writing</span>
+                        <span class="tag">Theory of Change</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience">
+            <h2 class="section-title">Experience</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">Jan 2024 – Present</div>
+                    <h3>Data Analyst</h3>
+                    <div class="timeline-company">Izumi & Lead Edge Consultants</div>
+                    <ul>
+                        <li>Led end-to-end data collection through surveys, interviews, and stakeholder engagements</li>
+                        <li>Performed data cleaning, coding, and quality control checks</li>
+                        <li>Conducted qualitative and quantitative analysis using Excel and SPSS</li>
+                        <li>Designed data visualizations and dashboards for client reporting</li>
+                        <li>Drafted comprehensive reports and executive summaries with strategic recommendations</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">Apr 2024 – Aug 2024</div>
+                    <h3>Research Assistant</h3>
+                    <div class="timeline-company">Education Development Trust</div>
+                    <ul>
+                        <li>Conducted phone surveys with 263 girls tracking educational and career progress</li>
+                        <li>Cleaned datasets and supported qualitative and quantitative analysis</li>
+                        <li>Contributed to progress reports and knowledge products for stakeholders</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">Apr 2022 – Jan 2024</div>
+                    <h3>STEM Programs Assistant</h3>
+                    <div class="timeline-company">Soma Siri Africa</div>
+                    <ul>
+                        <li>Launched and managed afterschool coding clubs for 500+ students</li>
+                        <li>Integrated data systems and dashboards to visualize KPIs</li>
+                        <li>Tracked program impact and collected success stories for fundraising</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Key Projects Section -->
+        <section id="projects">
+            <h2 class="section-title">Key Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-header">
+                        <div class="project-number">PROJECT 01</div>
+                        <h3>Presidential Working Party on Education Reforms</h3>
+                        <div class="project-client">Education Development Trust • 2022-2023</div>
+                    </div>
+                    <div class="project-content">
+                        <p class="project-description">
+                            Served as Junior Data Analyst coordinating national-level data operations. Supervised 50 data clerks, developed project codebook with 156 themes, and performed data triangulation across 20,000+ stakeholders to inform Kenya's education reform recommendations.
+                        </p>
+                        <div class="skill-tags">
+                            <span class="tag">Qualitative Analysis</span>
+                            <span class="tag">Team Leadership</span>
+                            <span class="tag">Data Quality</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <div class="project-number">PROJECT 02</div>
+                        <h3>End-Term Evaluation - Potato for Livelihoods</h3>
+                        <div class="project-client">SAF-A / Izumi Consultancy • 2025</div>
+                    </div>
+                    <div class="project-content">
+                        <p class="project-description">
+                            Contributed to end-term evaluation assessing impact and sustainability of the Farmers' Hub model. Developed data collection tools, conducted key informant interviews and FGDs, and analyzed data to inform evidence-based recommendations for smallholder value chains.
+                        </p>
+                        <div class="skill-tags">
+                            <span class="tag">Mixed Methods</span>
+                            <span class="tag">Impact Evaluation</span>
+                            <span class="tag">Stakeholder Engagement</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <div class="project-number">PROJECT 03</div>
+                        <h3>Girls' Transitions Research</h3>
+                        <div class="project-client">Education Development Trust • 2022-2025</div>
+                    </div>
+                    <div class="project-content">
+                        <p class="project-description">
+                            Multi-year research project exploring factors influencing girls' transitions from primary to secondary school and into work in West Pokot, Homa Bay, and Narok counties. Supported field data collection through surveys and FGDs with diverse stakeholders.
+                        </p>
+                        <div class="skill-tags">
+                            <span class="tag">Longitudinal Research</span>
+                            <span class="tag">Gender Analysis</span>
+                            <span class="tag">Field Data Collection</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section id="education">
+            <h2 class="section-title">Education</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">2020 – 2024</div>
+                    <h3>Bachelor of Science in Statistics</h3>
+                    <div class="timeline-company">University of Nairobi</div>
+                    <p style="color: var(--grey); margin-top: 1rem;">Second Class Honors • Focus on statistical modeling and data analysis</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">2021</div>
+                    <h3>Certificate in Data Analysis</h3>
+                    <div class="timeline-company">Mathematics Association of Nairobi University</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Sharleen Paskalia Nyangate. All rights reserved.</p>
+        <p style="margin-top: 0.5rem;">paskaliasharleen@gmail.com | +254701073372</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll reveal animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animated elements
+        document.querySelectorAll('.skill-card, .timeline-item, .project-card').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
